@@ -15,7 +15,7 @@ During a volunteer internship with the Moore Institute for Plastic Pollution Res
 
 ## Data
 
-- **My collected data:** the 246-piece subset (`Subset Data.csv`), hand-labeled with language during the internship. Gear type and color come from the dataset.
+- **My collected data:** the 246-piece subset (`subset_data.csv`), hand-labeled with language during the internship. Gear type and color come from the dataset.
 - **Master dataset:** 10,199 pieces from 195 samples (mostly OAH, MID, NPG). Only about 270 rows (~2.6%) have any language recorded.
 - **Subset funnel:**
 
@@ -71,7 +71,7 @@ During a volunteer internship with the Moore Institute for Plastic Pollution Res
 ## Project layout
 
 ```
-Master Data.csv, Subset Data.csv   raw, unchanged, next to the notebook
+master_data.csv, subset_data.csv   raw, unchanged, next to the notebook
 bonus_project.ipynb   the deliverable, self-contained, follows the course template
                       (code done; TODO = text you write in your own words)
 README.md, project_context.md, notes.txt
@@ -92,6 +92,6 @@ README.md, project_context.md, notes.txt
 
 - [ ] PDF report
 - [ ] Jupyter notebook
-- [ ] Raw data `.csv` (`Subset Data.csv`, plus the master)
+- [ ] Raw data `.csv` (`subset_data.csv`, plus the master)
 
 A fabricated reference makes the whole project worth 0 points.

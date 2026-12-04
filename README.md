@@ -13,9 +13,10 @@ The language printed on a piece of marine debris is used as a proxy for its coun
 
 | File | Purpose |
 |---|---|
-| `bonus_project.ipynb` | The whole analysis, self-contained (follows the course template) |
-| `Subset Data.csv` | 246 pieces I labeled with their language (raw, unchanged) |
-| `Master Data.csv` | HPU master dataset, 10,199 pieces (raw, unchanged) |
+| `clean_data.py` | Cleans the raw CSVs once; writes `subset_clean.csv` and `master_clean.csv` |
+| `bonus_project.ipynb` | The analysis; loads the clean CSVs |
+| `subset_data.csv` | 246 pieces I labeled with their language (raw, unchanged) |
+| `master_data.csv` | HPU master dataset, 10,199 pieces (raw, unchanged) |
 | `project_context.md` | Background, decisions and plan |
 | `notes.txt` | Points to include in the report |
 
@@ -26,4 +27,4 @@ pip install pandas numpy matplotlib jupyter
 jupyter notebook bonus_project.ipynb
 ```
 
-The notebook reads both CSVs from its own folder and sets the random seed once (`rng = np.random.default_rng(381)`). Generated files are not tracked; everything is rebuilt by rerunning the notebook.
+Run `python3 clean_data.py` first. The notebook reads the clean CSVs from its own folder and sets the random seed once (`rng = np.random.default_rng(381)`). Generated files are not tracked; everything is rebuilt by rerunning the notebook.
