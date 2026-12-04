@@ -17,8 +17,6 @@ The language printed on a piece of marine debris is used as a proxy for its coun
 | `bonus_project.ipynb` | The analysis; loads the clean CSVs |
 | `subset_data.csv` | 246 pieces I labeled with their language (raw, unchanged) |
 | `master_data.csv` | HPU master dataset, 10,199 pieces (raw, unchanged) |
-| `project_context.md` | Background, decisions and plan |
-| `notes.txt` | Points to include in the report |
 
 ## Running it
 
