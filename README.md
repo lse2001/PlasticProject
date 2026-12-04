@@ -13,10 +13,9 @@ The language printed on a piece of marine debris is used as a proxy for its coun
 
 | File | Purpose |
 |---|---|
-| `bonus_project.ipynb` | The analysis, start to finish |
-| `plastic_mc.py` | Cleaning, model, Monte Carlo, validation and plotting functions |
-| `data/Subset Data.csv` | 246 pieces I labeled with their language (raw, unchanged) |
-| `data/Master Data.csv` | HPU master dataset, 10,199 pieces (raw, unchanged) |
+| `bonus_project.ipynb` | The whole analysis, self-contained (follows the course template) |
+| `Subset Data.csv` | 246 pieces I labeled with their language (raw, unchanged) |
+| `Master Data.csv` | HPU master dataset, 10,199 pieces (raw, unchanged) |
 | `project_context.md` | Background, decisions and plan |
 | `notes.txt` | Points to include in the report |
 
@@ -27,4 +26,4 @@ pip install pandas numpy matplotlib jupyter
 jupyter notebook bonus_project.ipynb
 ```
 
-Run the notebook from the project folder so it can find `plastic_mc.py` and `data/`. Generated files are not tracked; everything is rebuilt by rerunning the notebook.
+The notebook reads both CSVs from its own folder and sets the random seed once (`rng = np.random.default_rng(381)`). Generated files are not tracked; everything is rebuilt by rerunning the notebook.

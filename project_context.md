@@ -15,7 +15,7 @@ During a volunteer internship with the Moore Institute for Plastic Pollution Res
 
 ## Data
 
-- **My collected data:** the 246-piece subset (`data/Subset Data.csv`), hand-labeled with language during the internship. Gear type and color come from the dataset.
+- **My collected data:** the 246-piece subset (`Subset Data.csv`), hand-labeled with language during the internship. Gear type and color come from the dataset.
 - **Master dataset:** 10,199 pieces from 195 samples (mostly OAH, MID, NPG). Only about 270 rows (~2.6%) have any language recorded.
 - **Subset funnel:**
 
@@ -71,9 +71,9 @@ During a volunteer internship with the Moore Institute for Plastic Pollution Res
 ## Project layout
 
 ```
-data/Master Data.csv, data/Subset Data.csv   raw, unchanged
-plastic_mc.py         clean, model, simulate, summarize, validate, plots
-bonus_project.ipynb   the deliverable (sections 1-3 done, 4-7 TODO)
+Master Data.csv, Subset Data.csv   raw, unchanged, next to the notebook
+bonus_project.ipynb   the deliverable, self-contained, follows the course template
+                      (code done; TODO = text you write in your own words)
 README.md, project_context.md, notes.txt
 ```
 

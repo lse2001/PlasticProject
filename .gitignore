@@ -1,7 +1,7 @@
 # Generated outputs (rebuilt by the notebook)
 *.csv
-!data/Master Data.csv
-!data/Subset Data.csv
+!Master Data.csv
+!Subset Data.csv
 *.html
 
 # Jupyter
