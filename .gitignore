@@ -1,17 +1,18 @@
-# .gitignore
-# Exclude generated outputs
+# Generated outputs (rebuilt by the notebook)
 *.csv
-!HPU Master Data.csv
-!HPU Subset Data.csv
+!data/HPU Master Data.csv
+!data/HPU Subset Data.csv
+*.html
 
-# Ignore PyCharm settings
+# Jupyter
+.ipynb_checkpoints/
+
+# PyCharm settings
 .idea/
 
-# Ignore compiled Python files
+# Compiled Python files
 __pycache__/
 *.pyc
 
 # macOS Finder settings
 .DS_Store
-
-*.html

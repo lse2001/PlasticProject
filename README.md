@@ -1,13 +1,30 @@
-# Plastic Pollution Language Simulation
+# Where Does Marine Debris Come From? A Monte Carlo Estimate
 
-This project predicts missing language labels in a marine debris dataset using gear type and color as predictors. The simulation is based on observed proportions from a cleaned subset of data.
+CECS 381 bonus project. Extends [PlasticProject](https://github.com/lse2001/PlasticProject).
 
-The script `main.py` filters the hand-curated subset (`HPU Subset Data.csv`) to include only relevant and valid entries. It also generates plots to visualize distributions by gear type, color, and inferred country of origin, including a horizontal stacked bar chart showing language proportions within each gear type and color combination.
+The language printed on a piece of marine debris is used as a proxy for its country of origin. Language is missing for about 97% of the HPU master dataset, but gear type and color are recorded for nearly every piece. This project:
 
-The script `find_proportions.py` analyzes the filtered subset to compute the conditional probabilities of Language given Gear Type and Color. These probabilities are saved in `language_proportions.csv`.
+1. Estimates P(Language | Gear Type, Color) from 246 debris pieces I hand-labeled, falling back to gear type alone and then the overall distribution when a group has little data.
+2. Fills in every missing language at random, and repeats this 10,000 times (Monte Carlo). Each run also redraws the probabilities, so the results reflect how few labeled pieces there are.
+3. Reports the origin breakdown with 95% intervals.
+4. Checks the model with k-fold cross-validation on the labeled pieces, against simple baselines.
 
-The script `simulate_missing.py` applies these probabilities to fill in missing Language values in the master dataset (`HPU Master Data.csv`). It outputs a cleaned version of the master data (`HPU Master Data Filtered.csv`) and a final simulated dataset (`HPU Simulated Data.csv`) where Language values are either retained or filled in probabilistically. A `Simulated` column indicates which values were inferred.
+## Files
 
-Dimensionality reduction was performed using PCA on one-hot encoded versions of the `Gear Type`, `Color`, and `Language` columns. The script generates interactive scatter plots and a biplot showing how each category influences the principal components. These visualizations help reveal patterns in how debris attributes cluster and relate to each other.
+| File | Purpose |
+|---|---|
+| `bonus_project.ipynb` | The analysis, start to finish |
+| `plastic_mc.py` | Cleaning, model, Monte Carlo, validation and plotting functions |
+| `data/HPU Subset Data.csv` | 246 pieces I labeled with their language (raw, unchanged) |
+| `data/HPU Master Data.csv` | HPU master dataset, 10,199 pieces (raw, unchanged) |
+| `project_context.txt` | Background, decisions and plan |
+| `notes.txt` | Points to include in the report |
 
-Only `HPU Subset Data.csv`, `HPU Master Data.csv`, and the Python scripts should be tracked in Git. All generated CSV files can be reproduced by rerunning the scripts and should be excluded from version control.
+## Running it
+
+```bash
+pip install pandas numpy matplotlib jupyter
+jupyter notebook bonus_project.ipynb
+```
+
+Run the notebook from the project folder so it can find `plastic_mc.py` and `data/`. Generated files are not tracked; everything is rebuilt by rerunning the notebook.

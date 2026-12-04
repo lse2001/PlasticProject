@@ -1,0 +1,106 @@
+CECS 381 BONUS PROJECT - PROJECT CONTEXT
+Background, decisions, and plan for the Monte Carlo extension of PlasticProject.
+Due: Sun Dec 13, 11:59 PM (no late submissions).
+
+=====================================================
+GOAL
+=====================================================
+- Real question: where does the marine debris come from?
+- Language printed on debris = proxy for country of origin.
+- Language is almost always missing, but gear type and color are
+  recorded for nearly every piece -> learn P(Language | Gear, Color)
+  from labeled pieces, use it to infer origin for unlabeled ones.
+
+=====================================================
+DATA
+=====================================================
+- I hand-labeled the 246-entry subset (HPU Subset Data.csv) myself
+  by reading the language printed on each piece. Gear type and color
+  come from the HPU dataset. This is the "own collected data".
+- Master dataset: 10,199 pieces, 195 samples (mostly OAH, MID, NPG).
+  Only ~270 rows (~2.6%) have any language recorded.
+- Subset funnel:
+    246 total
+    194 have an identifiable language
+     52 only "Arabic numbers" / "Latin letters" (script, not language)
+    154 usable (identifiable language + accepted gear type & color)
+     -> 40 dropped for gear/color outside the accepted lists (e.g. net, brown)
+- Usable labels: 81 English, 49 Chinese, 15 Japanese, 6 Korean,
+  2 Vietnamese, 1 Spanish. Mandarin merged into Chinese.
+- ID Name is not unique in the master (multiple pieces share an ID).
+
+=====================================================
+ORIGINAL PROJECT (v1)
+=====================================================
+- main.py: cleans subset, plots distributions.
+- find_proportions.py: P(Language | Gear, Color) -> language_proportions.csv
+- simulate_missing.py: cleans master, ONE random fill-in of missing languages.
+- pca_plot.py: PCA on one-hot attributes (exploratory only).
+- Issues: single draw (no uncertainty), no validation, 1,601 master rows
+  never filled (gear/color group not in subset, mostly "line"),
+  output mostly Japanese (1,054) despite labels being mostly English.
+
+=====================================================
+METHOD - WHY THIS IS MONTE CARLO
+=====================================================
+- Conditional probability = the odds (computed by counting).
+  Simulation = a random draw that uses those odds.
+  Monte Carlo = repeat the whole fill-in thousands of times and
+  study the spread of the results.
+- Worked example (blue floats): 28 labeled -> 27 Chinese, 1 English
+  -> P(Chinese | float, blue) = 96%. 23 unlabeled blue floats in the
+  master get a random language with those odds each run.
+- Parameter uncertainty: redraw the proportions each run
+  (bootstrap or Dirichlet) so small groups get wide, uncertain draws.
+- Fallback for unseen/small groups: (gear, color) -> gear only -> overall.
+
+=====================================================
+CONFIDENCE INTERVALS vs VALIDATION
+=====================================================
+- CI comes from the spread of the 10,000 runs. It measures
+  consistency, NOT correctness. Needs no true labels.
+- Scale analogy: a scale reading 5 lbs heavy is very consistent
+  and still wrong.
+- Validation checks correctness: k-fold cross-validation on the
+  154 labeled entries. Never test on a piece the model learned from.
+- Baselines: (1) always guess English, (2) draw from the overall
+  distribution, ignoring gear/color.
+- Final master simulation uses proportions from all 154;
+  CV only measures how much to trust it.
+
+=====================================================
+LIMITATIONS
+=====================================================
+- Language != country. English is used worldwide; "Chinese" could
+  be China or Taiwan; Japanese may partly reflect tsunami debris.
+- Selection bias: pieces get labeled BECAUSE they have readable
+  printing (buoys/floats more than line).
+- Small sample: 154 labels across 23 gear/color groups; 13 groups
+  have <= 5 pieces. Mitigations: wider CIs, fallback groups,
+  merge rare languages into "Other".
+
+=====================================================
+PLAN
+=====================================================
+Pipeline:
+  1. Clean subset + master (one shared function)
+  2. Estimate P(Language | Gear, Color) with fallback
+  3. Monte Carlo: N = 10,000 runs -> origin breakdown + 95% CIs
+  4. Validation: k-fold CV vs baselines, convergence plot
+  5. Results + discussion + >= 2 peer-reviewed references (with DOI)
+
+Proposed layout:
+  data/HPU Master Data.csv, data/HPU Subset Data.csv
+  plastic_mc.py         (clean, estimate, simulate, validate)
+  bonus_project.ipynb   (the deliverable)
+  README.md, notes.txt, project_context.txt
+
+Stretch goals:
+  - Convergence plot (std error ~ 1/sqrt(N))
+  - Learning curve: rerun on 50% / 75% of labels
+  - Permutation test: origin mix by location (OAH vs MID vs NPG)
+  - Sensitivity: vary prior (alpha) and language->country map
+
+Submission (Canvas): PDF report, Jupyter notebook, raw data .csv
+References: >= 2 real peer-reviewed papers with DOI.
+Fabricated reference = 0 on the whole project.
