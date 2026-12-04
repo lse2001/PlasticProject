@@ -1,0 +1,19 @@
+WRITE-UP NOTES (things to mention in the report)
+
+- Background: labeled the 246-piece subset during my volunteer internship
+  with the Moore Institute for Plastic Pollution Research (Long Beach),
+  in collaboration with Hawaii Pacific University. This project extends
+  that work with Monte Carlo simulation.
+- Only ~2.6% of the master has a language -> why simulation is needed.
+- Original version = one random fill-in. This version = Monte Carlo
+  (10,000 runs) -> origin breakdown with 95% CIs.
+- CI = consistency, not correctness (scale analogy). Validation
+  (k-fold CV on the 154 labels) is what checks correctness.
+- Limitations: language != country; labeled pieces are biased toward
+  ones with readable printing; small sample (13 of 23 groups <= 5 pieces).
+- Original run left 1,601 rows unfilled; fallback groups fix this.
+- ~77% of the cleaned master is "line" but only 6 labeled pieces are
+  line -> very wide CIs (e.g. Japan 43%, CI 21-66%).
+- CV: model 77% correct vs 53% for always guessing English.
+- v1 accidentally left script-only pieces ("Arabic numbers") blank;
+  now treated as missing and simulated (cleaned master 4,035 rows).

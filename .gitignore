@@ -1,7 +1,7 @@
 # Generated outputs (rebuilt by the notebook)
 *.csv
-!data/HPU Master Data.csv
-!data/HPU Subset Data.csv
+!data/Master Data.csv
+!data/Subset Data.csv
 *.html
 
 # Jupyter
@@ -16,3 +16,5 @@ __pycache__/
 
 # macOS Finder settings
 .DS_Store
+
+*ystore.db

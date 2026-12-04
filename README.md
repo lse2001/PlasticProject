@@ -15,9 +15,9 @@ The language printed on a piece of marine debris is used as a proxy for its coun
 |---|---|
 | `bonus_project.ipynb` | The analysis, start to finish |
 | `plastic_mc.py` | Cleaning, model, Monte Carlo, validation and plotting functions |
-| `data/HPU Subset Data.csv` | 246 pieces I labeled with their language (raw, unchanged) |
-| `data/HPU Master Data.csv` | HPU master dataset, 10,199 pieces (raw, unchanged) |
-| `project_context.txt` | Background, decisions and plan |
+| `data/Subset Data.csv` | 246 pieces I labeled with their language (raw, unchanged) |
+| `data/Master Data.csv` | HPU master dataset, 10,199 pieces (raw, unchanged) |
+| `project_context.md` | Background, decisions and plan |
 | `notes.txt` | Points to include in the report |
 
 ## Running it
